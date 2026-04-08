@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ItzSyntex | Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+/* profile */
+
+.container{
+padding-top:120px;
+}
+
+.profile{
+width:160px;
+height:160px;
+border-radius:50%;
+border:4px solid #00ffff;
+box-shadow:0 0 30px #00ffff;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+h1{
+margin-top:20px;
+font-size:40px;
+color:#00ffff;
+text-shadow:0 0 20px #00ffff;
+}
+
+.roles{
+margin-top:10px;
+font-size:18px;
+opacity:0.8;
+}
+
+/* cards */
+
+.cards{
+margin-top:40px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+width:220px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 25px #00ffff;
+}
+
+.card h3{
+color:#00ffff;
+margin-bottom:10px;
+}
+
+/* DISCORD BUTTON */
+
+.discord{
+margin-top:50px;
+display:inline-flex;
+align-items:center;
+gap:12px;
+padding:14px 30px;
+background:#5865F2;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-weight:800;
+font-size:18px;
+letter-spacing:1px;
+box-shadow:0 0 20px #5865F2;
+transition:0.3s;
+}
+
+.discord img{
+width:32px;
+filter:brightness(0) invert(1);
+}
+
+.discord:hover{
+transform:scale(1.12);
+box-shadow:0 0 35px #5865F2;
+}
+
+/* background animation */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+
+<img src="yourphoto.jpg" class="profile">
+
+<h1>ItzSyntex</h1>
+
+<p class="roles">Developer • Gamer • Content Creator</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Developer</h3>
+<p>I build Minecraft servers, Discord systems and creative tech projects.</p>
+</div>
+
+<div class="card">
+<h3>Gamer</h3>
+<p>Passionate Minecraft player creating communities and fun gameplay.</p>
+</div>
+
+<div class="card">
+<h3>Creator</h3>
+<p>Sharing gaming content and building cool projects online.</p>
+</div>
+
+</div>
+
+<a class="discord">
+<img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg">
+<span>Discord: ItzSyntex</span>
+</a>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+const scene = new THREE.Scene()
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+)
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.getElementById("bg")
+})
+
+renderer.setSize(window.innerWidth,window.innerHeight)
+
+const particles = new THREE.BufferGeometry()
+const particleCount = 4000
+
+const posArray = new Float32Array(particleCount * 3)
+
+for(let i=0;i<particleCount*3;i++){
+posArray[i]=(Math.random()-0.5)*10
+}
+
+particles.setAttribute(
+'position',
+new THREE.BufferAttribute(posArray,3)
+)
+
+const material = new THREE.PointsMaterial({
+size:0.02,
+color:0x00ffff
+})
+
+const mesh = new THREE.Points(particles,material)
+scene.add(mesh)
+
+camera.position.z = 3
+
+function animate(){
+requestAnimationFrame(animate)
+
+mesh.rotation.y += 0.0005
+mesh.rotation.x += 0.0003
+
+renderer.render(scene,camera)
+}
+
+animate()
+
+</script>
+
+</body>
+</html>
